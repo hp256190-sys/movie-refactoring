@@ -1,46 +1,140 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>tiMovie - @yield('title', 'Website')</title>
+    
+    <!-- Bootstrap CSS -->
     <link href="/bootstrap/bootstrap.min.css" rel="stylesheet">
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
+    
+    <!-- Google Fonts: Syne & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #0b0f19;      /* Gelap pekat */
+            --bg-card: #161b2b;      /* Navy gelap untuk card */
+            --accent: #22d3ee;       /* Cyan Glow */
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar Aesthetic */
+        .navbar {
+            background-color: rgba(11, 15, 25, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--accent) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dim) !important;
+            transition: 0.3s;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        /* Wrapper Konten */
+        .content-wrapper {
+            flex: 1;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Card Film Aesthetic */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(34, 211, 238, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .card-text {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Tombol Button Glow */
+        .btn-success {
+            background-color: var(--accent);
+            border: none;
+            color: #0b0f19;
+            font-weight: 600;
+            border-radius: 14px;
+            padding: 10px 25px;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+            color: #0b0f19;
+        }
+
+        /* Footer minimalis */
+        footer {
+            background-color: #0b0f19;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 0;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Struktur tetap memanggil partial navbar -->
+    @include('partial.navbar')
+
+    <main class="content-wrapper">
         <div class="container">
-          <a class="navbar-brand" href="/">tiMovie</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="/">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Watchlist</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/movies/create">Input Movie</a>
-              </li>
-            </ul>
-            <form action="/" class="d-flex" role="search">
-              <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
-              <button class="btn btn-outline-light" type="submit">Search</button>
-            </form>
-          </div>
+            @yield('content')
         </div>
-      </nav>
+    </main>
 
-      <div class="container my-2">
-        @yield('content')
-      </div>
-
-      <footer class="bg-success text-center text-white py-2">
-        Copyright &copy; 2023 by Yori Adi Atma
-      </footer>
+    <!-- Struktur tetap memanggil partial footer -->
+    @include('partial.footer')
 
     <script src="/bootstrap/bootstrap.bundle.min.js"></script>
-  </body>
+</body>
 </html>

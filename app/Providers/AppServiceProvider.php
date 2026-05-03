@@ -5,12 +5,11 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use App\Interfaces\MovieRepositoryInterface;
 use App\Repositories\MovieRepository;
+// 1. Tambahkan import ini
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         $this->app->bind(
@@ -19,11 +18,9 @@ class AppServiceProvider extends ServiceProvider
         );
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // 2. Tambahkan baris ini agar pagination menggunakan styling Bootstrap
+        Paginator::useBootstrapFive();
     }
 }
